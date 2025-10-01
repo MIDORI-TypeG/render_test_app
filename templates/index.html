@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="calculator">
+        <h1>Simple Calculator</h1>
+        <form action="/" method="post">
+            <input type="text" name="number1" placeholder="Enter first number" required>
+            <select name="operator">
+                <option value="add">+</option>
+                <option value="subtract">-</option>
+                <option value="multiply">*</option>
+                <option value="divide">/</option>
+            </select>
+            <input type="text" name="number2" placeholder="Enter second number" required>
+            <button type="submit">Calculate</button>
+        </form>
+        {% if error %}
+            <p class="result error">{{ error }}</p>
+        {% elif result is not none %}
+            <p class="result">Result: {{ result }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
